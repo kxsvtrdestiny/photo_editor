@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawing Board · 简单绘图器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23165747'/%3E%3Cpath d='m9 23 2-6L21 7l4 4-10 10z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="brush" viewBox="0 0 24 24"><path d="M13.7 13.9 21 6.5a2.4 2.4 0 0 0-3.4-3.4l-7.4 7.4m3.5 3.4-3.5-3.4m3.5 3.4-.9 3.7c-.6 2.6-4 4.4-9.8 3.3 1.7-1.1 2.1-2.3 2.3-4 .2-2.1 1.3-3.6 3.8-4l1.1-2.4"/></symbol>
+    <symbol id="eraser" viewBox="0 0 24 24"><path d="m8 20-4.4-4.4a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l5.8 5.8a2 2 0 0 1 0 2.8L13.6 20H8Zm5.6 0H21M7.5 9l8 8"/></symbol>
+    <symbol id="rectangle" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.4"/></symbol>
+    <symbol id="circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path d="m12 4 9 15H3L12 4Z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13m-8 4v5m4-5v5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="cursor" viewBox="0 0 24 24"><path d="M5 3v15l4-4 4 7 3-2-4-7h6L5 3Z"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark"><svg aria-hidden="true"><use href="#brush"/></svg></span>
+      <div><h1>Drawing Board</h1><span>简单绘图器</span></div>
+    </div>
+    <span class="local"><i></i>本地画板</span>
+  </header>
+  <main class="workspace">
+    <aside class="tools" aria-label="绘图工具">
+      <section>
+        <h2>绘图工具</h2>
+        <div class="tool-grid" role="group" aria-label="选择工具">
+          <button type="button" data-tool="brush" aria-pressed="true"><svg aria-hidden="true"><use href="#brush"/></svg>画笔</button>
+          <button type="button" data-tool="eraser" aria-pressed="false"><svg aria-hidden="true"><use href="#eraser"/></svg>橡皮</button>
+          <button type="button" data-tool="rectangle" aria-pressed="false"><svg aria-hidden="true"><use href="#rectangle"/></svg>长方形</button>
+          <button type="button" data-tool="circle" aria-pressed="false"><svg aria-hidden="true"><use href="#circle"/></svg>圆形</button>
+          <button type="button" data-tool="triangle" aria-pressed="false"><svg aria-hidden="true"><use href="#triangle"/></svg>三角形</button>
+        </div>
+      </section>
+      <section>
+        <div class="range-heading"><label for="width">线宽</label><output id="width-value" for="width">5 px</output></div>
+        <input id="width" type="range" min="1" max="30" value="5">
+        <div class="range-ends" aria-hidden="true"><span>1</span><span>30</span></div>
+      </section>
+      <section>
+        <h2>颜色</h2>
+        <div class="palette" role="group" aria-label="预设颜色">
+          <button type="button" data-color="#141a20" aria-label="黑色" aria-pressed="true" style="--swatch:#141a20"></button>
+          <button type="button" data-color="#e64b52" aria-label="红色" aria-pressed="false" style="--swatch:#e64b52"></button>
+          <button type="button" data-color="#f18142" aria-label="橙色" aria-pressed="false" style="--swatch:#f18142"></button>
+          <button type="button" data-color="#f3c74b" aria-label="黄色" aria-pressed="false" style="--swatch:#f3c74b"></button>
+          <button type="button" data-color="#388d6f" aria-label="绿色" aria-pressed="false" style="--swatch:#388d6f"></button>
+          <button type="button" data-color="#3e79db" aria-label="蓝色" aria-pressed="false" style="--swatch:#3e79db"></button>
+          <button type="button" data-color="#8c62c8" aria-label="紫色" aria-pressed="false" style="--swatch:#8c62c8"></button>
+          <button type="button" data-color="#ffffff" aria-label="白色" aria-pressed="false" style="--swatch:#ffffff"></button>
+        </div>
+        <label class="custom"><input type="color" id="color" value="#141a20"><span>自定义颜色</span><code id="color-value">#141A20</code></label>
+      </section>
+      <section>
+        <h2>图形模式</h2>
+        <div class="mode" role="group" aria-label="图形模式">
+          <button type="button" data-mode="stroke" aria-pressed="true">描边</button>
+          <button type="button" data-mode="fill" aria-pressed="false">填充</button>
+        </div>
+      </section>
+      <section class="actions" aria-label="画板操作">
+        <button type="button" id="clear"><svg aria-hidden="true"><use href="#trash"/></svg>清空画板</button>
+        <button type="button" id="save"><svg aria-hidden="true"><use href="#download"/></svg><span>保存图片</span></button>
+      </section>
+    </aside>
+    <section class="editor" aria-labelledby="canvas-title">
+      <header class="editor-heading">
+        <h2 id="canvas-title">画布</h2>
+        <span id="active-tool">画笔</span>
+      </header>
+      <div class="stage">
+        <div class="paper">
+          <canvas id="board" aria-label="绘图画布">当前浏览器无法显示 Canvas。</canvas>
+          <canvas id="preview" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <footer class="editor-footer">
+        <span class="hint"><svg aria-hidden="true"><use href="#cursor"/></svg><span id="hint">按住并拖动绘制线条</span></span>
+        <span id="status" role="status"></span>
+        <span class="size">1000 × 650</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
