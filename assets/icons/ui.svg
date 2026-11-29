@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<symbol id="studio" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/><path d="M8 15a4 4 0 0 0 3 4"/></symbol>
+<symbol id="invert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></symbol>
+<symbol id="gray" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6 16 10-10m-7 13L19 9M4 12l8-8m1 16 7-7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M4 10h5M4 10V5m0 5a8 8 0 1 1 1 8"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M20 10h-5m5 0V5m0 5a8 8 0 1 0-1 8"/></symbol>
+<symbol id="flip-x" viewBox="0 0 24 24"><path d="M12 3v18M9 6l-6 12h6Zm6 0 6 12h-6Z"/></symbol>
+<symbol id="flip-y" viewBox="0 0 24 24"><path d="M3 12h18M6 9l12-6v6Zm0 6 12 6v-6Z"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+</svg>

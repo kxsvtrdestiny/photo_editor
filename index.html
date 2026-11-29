@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Pixel Studio · 图片编辑器</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#studio"/></svg></span>
+      <div><strong>Pixel Studio</strong><span>IMAGE EDITOR</span></div>
+    </div>
+    <span class="privacy"><span></span>仅在本地处理</span>
+  </header>
+  <main>
+    <div class="intro"><h1>图片编辑器</h1><p>调整色彩与方向，导出你的作品。</p></div>
+    <div class="editor">
+      <aside class="tools" aria-labelledby="tools-title">
+        <h2 id="tools-title">编辑工具</h2>
+        <fieldset id="controls" disabled>
+          <div class="tool-section">
+            <h3>滤镜</h3>
+            <div class="filter-grid">
+              <button type="button" data-filter="brightness" aria-pressed="true"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#sun"/></svg>亮度</button>
+              <button type="button" data-filter="saturate" aria-pressed="false"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#drop"/></svg>饱和度</button>
+              <button type="button" data-filter="invert" aria-pressed="false"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#invert"/></svg>反相</button>
+              <button type="button" data-filter="grayscale" aria-pressed="false"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#gray"/></svg>灰度</button>
+            </div>
+          </div>
+          <div class="tool-section slider-section">
+            <div class="slider-heading"><label for="intensity">亮度</label><output id="filter-value" for="intensity">100%</output></div>
+            <input id="intensity" type="range" min="0" max="200" value="100">
+            <div class="range-labels" aria-hidden="true"><span>0%</span><span id="range-max">200%</span></div>
+          </div>
+          <div class="tool-section">
+            <h3>旋转与翻转</h3>
+            <div class="transform-grid">
+              <button type="button" data-transform="left" aria-label="左转 90°" title="左转 90°"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#left"/></svg></button>
+              <button type="button" data-transform="right" aria-label="右转 90°" title="右转 90°"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#right"/></svg></button>
+              <button type="button" data-transform="flip-x" aria-label="水平翻转" title="水平翻转" aria-pressed="false"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#flip-x"/></svg></button>
+              <button type="button" data-transform="flip-y" aria-label="垂直翻转" title="垂直翻转" aria-pressed="false"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#flip-y"/></svg></button>
+            </div>
+          </div>
+        </fieldset>
+      </aside>
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-heading"><h2 id="preview-title">图片预览</h2><span id="dimensions"></span></div>
+        <div class="stage" id="stage">
+          <div class="empty" id="empty">
+            <div class="upload-art"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#studio"/></svg><span>+</span></div>
+            <h3>从一张图片开始</h3>
+            <p>将图片拖到此处，或从设备选择</p>
+            <button type="button" class="choose inline-choose"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#upload"/></svg>选择图片</button>
+            <small>支持 JPG、PNG、WebP</small>
+          </div>
+          <div id="image-slot" class="image-slot" hidden></div>
+        </div>
+        <div class="preview-meta"><span id="filename">等待导入图片</span><span>PNG 导出</span></div>
+      </section>
+      <footer class="actions">
+        <button id="reset" type="button" disabled><svg aria-hidden="true"><use href="./assets/icons/ui.svg#left"/></svg>重置</button>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="file-actions">
+          <input type="file" id="file" accept="image/*" hidden>
+          <button type="button" class="choose"><svg aria-hidden="true"><use href="./assets/icons/ui.svg#upload"/></svg>选择图片</button>
+          <button type="button" class="primary" id="save" disabled><svg aria-hidden="true"><use href="./assets/icons/ui.svg#download"/></svg><span>保存图片</span></button>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
